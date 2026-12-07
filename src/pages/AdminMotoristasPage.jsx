@@ -122,6 +122,9 @@ function Selo({ ok, textoOk, textoFalta }) {
   )
 }
 
+const MODALIDADE_LABEL = { 0: 'Corridas', 1: 'Entregas', 2: 'Corridas e entregas' }
+const VEICULO_ENTREGA_LABEL = { 0: 'Moto', 1: 'Carro pequeno', 2: 'Furgão', 3: 'Caminhão 3/4', 4: 'Caminhão truck' }
+
 function formVazioDeMotorista(motorista) {
   const endereco = motorista.endereco
   return {
@@ -133,6 +136,8 @@ function formVazioDeMotorista(motorista) {
     modeloVeiculo: motorista.modeloVeiculo,
     anoVeiculo: motorista.anoVeiculo ?? '',
     tipoVeiculo: motorista.tipoVeiculo ?? 0,
+    modalidade: motorista.modalidade ?? 0,
+    veiculoEntrega: motorista.veiculoEntrega ?? '',
     logradouro: endereco.logradouro,
     numero: endereco.numero,
     complemento: endereco.complemento ?? '',
@@ -181,6 +186,8 @@ function MotoristaCard({ motorista, onAtualizar }) {
         ...formEdicao,
         anoVeiculo: formEdicao.anoVeiculo === '' ? null : Number(formEdicao.anoVeiculo),
         tipoVeiculo: Number(formEdicao.tipoVeiculo),
+        modalidade: Number(formEdicao.modalidade),
+        veiculoEntrega: formEdicao.veiculoEntrega === '' ? null : Number(formEdicao.veiculoEntrega),
       })
       onAtualizar(data)
       setEditando(false)
@@ -263,7 +270,7 @@ function MotoristaCard({ motorista, onAtualizar }) {
         <div>
           <p className="text-base font-semibold text-gray-800 dark:text-gray-100">{motorista.nome}</p>
           <p className="text-xs text-gray-500 dark:text-gray-400">
-            CPF {formatarCpf(motorista.cpf)} · {motorista.tipoVeiculo === 1 ? '🏍️ Moto' : '🚗 Carro'} · {motorista.placaVeiculo} · {motorista.modeloVeiculo}
+            CPF {formatarCpf(motorista.cpf)} · {motorista.tipoVeiculo === 1 ? '🏍️ Moto' : '🚗 Carro'} · {(motorista.modalidade ?? 0) !== 0 ? '📦 ' : ''}{MODALIDADE_LABEL[motorista.modalidade ?? 0]} · {motorista.placaVeiculo} · {motorista.modeloVeiculo}
             {motorista.anoVeiculo ? ` (${motorista.anoVeiculo})` : ''}
           </p>
         </div>
@@ -285,6 +292,8 @@ function MotoristaCard({ motorista, onAtualizar }) {
                 <p><span className="text-gray-400 dark:text-gray-500">CNH:</span> {motorista.cnh}</p>
                 <p><span className="text-gray-400 dark:text-gray-500">Telefone:</span> {motorista.telefone}</p>
                 <p><span className="text-gray-400 dark:text-gray-500">Veículo:</span> {motorista.tipoVeiculo === 1 ? 'Moto' : 'Carro'} · {motorista.modeloVeiculo} · {motorista.placaVeiculo}</p>
+                <p><span className="text-gray-400 dark:text-gray-500">Modalidade:</span> {MODALIDADE_LABEL[motorista.modalidade ?? 0]}
+                  {motorista.veiculoEntrega != null ? ` · entrega: ${VEICULO_ENTREGA_LABEL[motorista.veiculoEntrega]}` : ''}</p>
                 <p><span className="text-gray-400 dark:text-gray-500">Ano de fabricação:</span> {motorista.anoVeiculo ?? '—'}</p>
                 <p className="sm:col-span-2">
                   <span className="text-gray-400 dark:text-gray-500">Endereço:</span>{' '}
@@ -358,6 +367,34 @@ function MotoristaCard({ motorista, onAtualizar }) {
                     <option value={1}>Moto</option>
                   </select>
                 </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">Modalidade</label>
+                  <select
+                    value={formEdicao.modalidade}
+                    onChange={(e) => setFormEdicao((f) => ({ ...f, modalidade: Number(e.target.value) }))}
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                  >
+                    <option value={0}>Só corridas</option>
+                    <option value={1}>Só entregas</option>
+                    <option value={2}>Corridas e entregas</option>
+                  </select>
+                </div>
+                {Number(formEdicao.modalidade) !== 0 && (
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">Veículo de entrega</label>
+                    <select
+                      required
+                      value={formEdicao.veiculoEntrega}
+                      onChange={(e) => setFormEdicao((f) => ({ ...f, veiculoEntrega: e.target.value }))}
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                    >
+                      <option value="">Selecione…</option>
+                      {Object.entries(VEICULO_ENTREGA_LABEL).map(([id, nome]) => (
+                        <option key={id} value={id}>{nome}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 <div>
                   <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">Placa</label>
                   <input

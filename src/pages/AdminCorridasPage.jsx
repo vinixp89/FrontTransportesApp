@@ -165,7 +165,11 @@ export default function AdminCorridasPage() {
                         </span>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
-                        {c.tipoVeiculo === 1 ? (
+                        {c.tipoServico === 1 ? (
+                          <span className="inline-block rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                            📦 Entrega · {['Moto', 'Carro pequeno', 'Furgão', 'Caminhão 3/4', 'Caminhão truck'][c.veiculoEntrega] ?? ''}
+                          </span>
+                        ) : c.tipoVeiculo === 1 ? (
                           <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                             🏍️ Moto
                           </span>
