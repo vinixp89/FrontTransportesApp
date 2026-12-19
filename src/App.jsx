@@ -26,6 +26,7 @@ import AdminMotoristasPage from './pages/AdminMotoristasPage'
 import MotoristaExecutivoPage from './pages/MotoristaExecutivoPage'
 import DoarCorridaPage from './pages/DoarCorridaPage'
 import PoliticaPrivacidadePage from './pages/PoliticaPrivacidadePage'
+import BaixarPage from './pages/BaixarPage'
 
 function App() {
   return (
@@ -34,6 +35,8 @@ function App() {
         <AuthProvider>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            {/* Pública: destino dos anúncios (Globo Ads etc.), leva às lojas com a marcação da campanha. */}
+            <Route path="/baixar" element={<BaixarPage />} />
             {/* Pública de propósito — é a URL cadastrada como "Política de privacidade" nos apps
                 Cliente e Motorista no Google Play Console, além de ser mostrada nativa dentro dos
                 apps (ver PoliticaPrivacidadeScreen.tsx nos dois repositórios mobile). */}
